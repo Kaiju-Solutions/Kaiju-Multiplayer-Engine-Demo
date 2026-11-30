@@ -160,7 +160,8 @@ PlayerSettings:
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
   bundleVersion: 1.0.0
-  preloadedAssets: []
+  preloadedAssets:
+  - {fileID: 11400000, guid: 3774940c50cd2c84c9d24a905282ecb0, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   xboxOneDisableKinectGpuReservation: 1
@@ -743,8 +744,8 @@ PlayerSettings:
   switchCaStoreFilePath: 
   switchStorageMode: 0
   switchStorageMounts: []
-  switchPersistentDataPathMountName:
-  switchTemporaryCachePathMountName:
+  switchPersistentDataPathMountName: 
+  switchTemporaryCachePathMountName: 
   ps4NPAgeRating: 12
   ps4NPTitleSecret: 
   ps4NPTrophyPackPath: 

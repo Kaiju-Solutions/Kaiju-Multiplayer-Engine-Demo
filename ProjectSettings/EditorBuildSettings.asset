@@ -12,4 +12,5 @@ EditorBuildSettings:
     path: Assets/Level.unity
     guid: 72b7dbef6c5d9834e91322f0ddaafd33
   m_configObjects:
+    ca.kaijusolutions.multiplayer.settings: {fileID: 11400000, guid: 3774940c50cd2c84c9d24a905282ecb0, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

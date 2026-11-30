@@ -79,6 +79,7 @@ MonoBehaviour:
       - rid: 8326676924980527111
       - rid: 8326676924980527112
       - rid: 8326676924980527113
+      - rid: 8326677019438874624
     m_RuntimeSettings:
       m_List: []
   m_AssetVersion: 14
@@ -543,7 +544,12 @@ MonoBehaviour:
         m_AlphaUpscaleCS: {fileID: 7200000, guid: f10c23179af641eea368ee165b2e97cf, type: 3}
     - rid: 8326676925005955072
       type: {class: LegacyShadowGeometryGenerator, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
-      data:
+      data: 
     - rid: 8326676925005955073
       type: {class: SoftShadowGeometryGenerator, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data: 
+    - rid: 8326677019438874624
+      type: {class: URPLightFalloffSettings, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
       data:
+        m_Version: 1
+        m_LightFalloffMode: 0
