@@ -22,8 +22,8 @@ public sealed class Menu : MonoBehaviour
     {
         GetComponent<PanelRenderer>().RegisterUIReloadCallback(BindPanel);
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER && !DISABLE_KAIJU_VOICE
-        KaijuMultiplayerManager.OnStart += EnableVoice;
-        KaijuMultiplayerManager.OnShutdown += DisableVoice;
+        KaijuMultiplayer.OnStart += EnableVoice;
+        KaijuMultiplayer.OnShutdown += DisableVoice;
 #endif
     }
 
@@ -32,8 +32,8 @@ public sealed class Menu : MonoBehaviour
         GetComponent<PanelRenderer>().UnregisterUIReloadCallback(BindPanel);
         UnbindButtons();
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER && !DISABLE_KAIJU_VOICE
-        KaijuMultiplayerManager.OnStart -= EnableVoice;
-        KaijuMultiplayerManager.OnShutdown -= DisableVoice;
+        KaijuMultiplayer.OnStart -= EnableVoice;
+        KaijuMultiplayer.OnShutdown -= DisableVoice;
 #endif
     }
 
@@ -62,7 +62,7 @@ public sealed class Menu : MonoBehaviour
     private void Update()
     {
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER
-        bool active = KaijuMultiplayerManager.InLobby;
+        bool active = KaijuMultiplayer.InLobby;
 #else
         if (_started && (!_connection.IsValid() || _connection.GetConnectionState() == ConnectionState.State.Disconnected))
         {
@@ -80,7 +80,7 @@ public sealed class Menu : MonoBehaviour
     private void Host()
     {
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER
-        _ = KaijuMultiplayerManager.Host();
+        _ = KaijuMultiplayer.Host();
 #else
         _connection = Netcode.StartAsHost(NetworkEndpoint.AnyIpv4.WithPort(7777));
         _started = _connection.IsValid();
@@ -94,7 +94,7 @@ public sealed class Menu : MonoBehaviour
     private void Connect()
     {
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER
-        _ = KaijuMultiplayerManager.FindLobby();
+        _ = KaijuMultiplayer.FindLobby();
 #else
         _connection = Netcode.Connect(NetworkEndpoint.LoopbackIpv4.WithPort(7777));
         _started = _connection.IsValid();
@@ -108,7 +108,7 @@ public sealed class Menu : MonoBehaviour
     private void Disconnect()
     {
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER
-        KaijuMultiplayerManager.Shutdown();
+        KaijuMultiplayer.Shutdown();
 #else
         _started = false;
         _connection = default;
@@ -116,8 +116,8 @@ public sealed class Menu : MonoBehaviour
 #endif
     }
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER && !DISABLE_KAIJU_VOICE
-    private static void EnableVoice() => KaijuMultiplayerManager.MicEnabled = true;
+    private static void EnableVoice() => KaijuMultiplayer.MicEnabled = true;
 
-    private static void DisableVoice() => KaijuMultiplayerManager.MicEnabled = false;
+    private static void DisableVoice() => KaijuMultiplayer.MicEnabled = false;
 #endif
 }
