@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: a143f605531af894198c018ffd3c9115
+labels:
+- KMPEAutoConnect
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 11400000
