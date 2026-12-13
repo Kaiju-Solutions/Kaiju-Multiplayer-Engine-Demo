@@ -148,6 +148,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.NetCode::Unity.Netcode.GhostObject
   HasOwner: 1
+  <DelaySpawning>k__BackingField: 1
   SupportAutoCommandTarget: 1
   DefaultGhostMode: 2
   SupportedGhostModes: 3

@@ -73,12 +73,18 @@ public sealed class DemoNetworking : MonoBehaviour
             return;
         }
         ulong peer = connection.World.EntityManager.GetComponentData<KaijuPeer>(connection.ConnectionEntity).Value;
+        if (peer == 0)
+        {
+            return;
+        }
 #endif
+        // Configure the ghost's initial owner and profile before sending its first snapshot.
         Player player = Instantiate(playerPrefab, transform.position, playerPrefab.transform.rotation);
         player.Ghost.OwnerNetworkId = connection.NetworkId;
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER
         player.Peer.Value = peer;
 #endif
+        player.Ghost.Spawn();
         _players.Add((connection, player));
     }
 }

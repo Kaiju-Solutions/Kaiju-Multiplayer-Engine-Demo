@@ -107,14 +107,7 @@ public sealed partial class Player : GhostBehaviour
         }
         _animator.SetFloat("Speed", _speed.Value);
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER
-        if (Peer.Value != 0 && _user == null)
-        {
-            _user = gameObject.AddComponent<KaijuUser>();
-            _user.OnUser += RefreshProfile;
-            _user.OnIcon += RefreshProfile;
-            _user.PeerId = new KaijuPeerId(Peer.Value);
-            RefreshProfile();
-        }
+        BindProfile(Peer.Value);
 #endif
         if (_background?.panel == null || _camera == null)
         {
@@ -128,6 +121,28 @@ public sealed partial class Player : GhostBehaviour
 #endif
     }
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER
+    /// <summary>
+    /// Updates the presentation when a snapshot assigns or clears the ghost's peer.
+    /// </summary>
+    private void BindProfile(ulong peer)
+    {
+        if (_user == null)
+        {
+            if (peer == 0)
+            {
+                return;
+            }
+            _user = gameObject.AddComponent<KaijuUser>();
+            _user.OnUser += RefreshProfile;
+            _user.OnIcon += RefreshProfile;
+        }
+        if (_user.PeerId.Value != peer)
+        {
+            _user.PeerId = new KaijuPeerId(peer);
+            RefreshProfile();
+        }
+    }
+
     private void RefreshProfile()
     {
         if (_user != null && _name != null)
