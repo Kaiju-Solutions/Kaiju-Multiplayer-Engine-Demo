@@ -24,7 +24,7 @@ MonoBehaviour:
     SimulationTickRate: 60
     PredictedFixedStepSimulationTickRatio: 1
     NetworkTickRate: 0
-    MaxSimulationStepsPerFrame: 1
+    MaxSimulationStepsPerFrame: 16
     MaxSimulationStepBatchSize: 4
     TargetFrameRateMode: 0
     m_SendSnapshotsForCatchUpTicks: 0

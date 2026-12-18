@@ -27,6 +27,7 @@ public sealed partial class Player : GhostBehaviour
     /// </summary>
     public GhostField<ulong> Peer;
     private KaijuUser _user;
+    private DemoNetworking _networking;
 #endif
     public override void Awake()
     {
@@ -34,6 +35,9 @@ public sealed partial class Player : GhostBehaviour
         _controller = GetComponent<CharacterController>();
         _animator = GetComponent<Animator>();
         _camera = Camera.main;
+#if CA_KAIJUSOLUTIONS_MULTIPLAYER
+        _networking = FindAnyObjectByType<DemoNetworking>();
+#endif
         _panel = FindAnyObjectByType<Menu>().GetComponent<PanelRenderer>();
         _panel.RegisterUIReloadCallback(BindPanel);
     }
@@ -96,6 +100,9 @@ public sealed partial class Player : GhostBehaviour
         {
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), 10f * context.TickedDeltaTime);
         }
+
+        // Apply Netcode's corrected pose before replaying movement through the character controller.
+        Physics.SyncTransforms();
         _controller.Move((direction * 5f + Physics.gravity) * context.TickedDeltaTime);
     }
 
@@ -107,6 +114,10 @@ public sealed partial class Player : GhostBehaviour
         }
         _animator.SetFloat("Speed", _speed.Value);
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER
+        if (_networking != null)
+        {
+            _networking.Observe(Peer.Value, transform);
+        }
         BindProfile(Peer.Value);
 #endif
         if (_background?.panel == null || _camera == null)

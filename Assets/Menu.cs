@@ -63,6 +63,10 @@ public sealed class Menu : MonoBehaviour
     {
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER
         bool active = KaijuMultiplayer.InLobby;
+        if (_disconnect != null)
+        {
+            _disconnect.text = ImmediateDeparture ? "Disconnect Now" : "Disconnect";
+        }
 #else
         if (_started && (!_connection.IsValid() || _connection.GetConnectionState() == ConnectionState.State.Disconnected))
         {
@@ -105,10 +109,22 @@ public sealed class Menu : MonoBehaviour
 #endif
     }
 
+#if CA_KAIJUSOLUTIONS_MULTIPLAYER
+    private static bool ImmediateDeparture => KaijuMultiplayer.IsOwner &&
+        (KaijuMultiplayer.NetworkState == KaijuNetworkState.Migrating ||
+         KaijuMultiplayer.HostMigrationState is KaijuHostMigrationState.Preparing or KaijuHostMigrationState.Failed or KaijuHostMigrationState.Canceled);
+#endif
     private void Disconnect()
     {
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER
-        KaijuMultiplayer.Shutdown();
+        if (ImmediateDeparture)
+        {
+            KaijuMultiplayer.Shutdown();
+        }
+        else
+        {
+            _ = KaijuMultiplayer.ShutdownAsync();
+        }
 #else
         _started = false;
         _connection = default;

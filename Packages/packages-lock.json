@@ -7,8 +7,7 @@
       "dependencies": {
         "com.unity.modules.imageconversion": "1.0.0",
         "com.unity.modules.uielements": "1.0.0",
-        "com.unity.entities": "6.7.0",
-        "com.unity.multiplayer.playmode": "3.0.0"
+        "com.unity.entities": "6.7.0"
       }
     },
     "com.rlabrecque.steamworks.net": {
@@ -95,12 +94,12 @@
     },
     "com.unity.multiplayer.playmode": {
       "version": "3.0.0",
-      "depth": 1,
+      "depth": 0,
       "source": "builtin",
       "dependencies": {}
     },
     "com.unity.netcode": {
-      "version": "7.2.0",
+      "version": "7.3.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {
