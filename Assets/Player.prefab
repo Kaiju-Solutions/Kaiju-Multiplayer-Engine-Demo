@@ -148,12 +148,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.NetCode::Unity.Netcode.GhostObject
   HasOwner: 1
-  <DelaySpawning>k__BackingField: 1
   SupportAutoCommandTarget: 1
+  TrackInterpolationDelay: 0
+  GhostGroup: 0
+  UsePreSerialization: 0
+  UseSingleBaseline: 0
+  RollbackPredictedSpawnedGhostState: 0
+  RollbackPredictionOnStructuralChanges: 1
   DefaultGhostMode: 2
   SupportedGhostModes: 3
+  OptimizationMode: 0
   Importance: 50
+  MaxSendRate: 0
+  SnapshotHistorySize: 0
+  FullTickSmoothing: 0
   prefabId: b2677c913d5b0ad40815c44810afe68b
+  prefabReference: {fileID: 0}
+  SkipAutomaticPrefabRegistration: 0
+  UseUniformScale: 0
+  <DelaySpawning>k__BackingField: 1
+  m_AllBehaviours:
+  - {fileID: 7603101860750708972}
+  <ParentReplication>k__BackingField: 0
 --- !u!95 &3532119937791155650
 Animator:
   serializedVersion: 7
@@ -190,3 +206,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: GameAssembly::Player
   <Ghost>k__BackingField: {fileID: 6160952522306038884}
   nameTemplate: {fileID: 9197481963319205126, guid: 6e174d3891a9a5b4b921b0e4ec5b1081, type: 3}
+  Peer:
+    m_Value: 0

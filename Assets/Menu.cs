@@ -14,7 +14,12 @@ public sealed class Menu : MonoBehaviour
     private Button _host;
     private Button _connect;
     private Button _disconnect;
-#if !CA_KAIJUSOLUTIONS_MULTIPLAYER
+#if CA_KAIJUSOLUTIONS_MULTIPLAYER
+    /// <summary>
+    /// Tracks a pending departure until this lobby ends or the menu is disabled.
+    /// </summary>
+    private bool _leaving;
+#else
     private Connection _connection;
     private bool _started;
 #endif
@@ -31,6 +36,9 @@ public sealed class Menu : MonoBehaviour
     {
         GetComponent<PanelRenderer>().UnregisterUIReloadCallback(BindPanel);
         UnbindButtons();
+#if CA_KAIJUSOLUTIONS_MULTIPLAYER
+        CancelDeparture();
+#endif
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER && !DISABLE_KAIJU_VOICE
         KaijuMultiplayer.OnStart -= EnableVoice;
         KaijuMultiplayer.OnShutdown -= DisableVoice;
@@ -65,7 +73,8 @@ public sealed class Menu : MonoBehaviour
         bool active = KaijuMultiplayer.InLobby;
         if (_disconnect != null)
         {
-            _disconnect.text = ImmediateDeparture ? "Disconnect Now" : "Disconnect";
+            _disconnect.text = _leaving ? "Disconnecting..." : "Disconnect";
+            _disconnect.SetEnabled(!_leaving);
         }
 #else
         if (_started && (!_connection.IsValid() || _connection.GetConnectionState() == ConnectionState.State.Disconnected))
@@ -110,27 +119,62 @@ public sealed class Menu : MonoBehaviour
     }
 
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER
-    private static bool ImmediateDeparture => KaijuMultiplayer.IsOwner &&
-        (KaijuMultiplayer.NetworkState == KaijuNetworkState.Migrating ||
-         KaijuMultiplayer.HostMigrationState is KaijuHostMigrationState.Preparing or KaijuHostMigrationState.Failed or KaijuHostMigrationState.Canceled);
-#endif
+    /// <summary>
+    /// Identifies the current leave request across shutdown and rejoin callbacks.
+    /// </summary>
+    private uint _departure;
+
+    /// <summary>
+    /// Prevent a completed handoff from closing a subsequent session.
+    /// </summary>
+    private void CancelDeparture()
+    {
+        KaijuMultiplayer.OnShutdown -= CancelDeparture;
+        _departure++;
+        _leaving = false;
+    }
+
+    /// <summary>
+    /// Attempt a graceful handoff and finish leaving this session even if a peer cannot acknowledge.
+    /// </summary>
+    private async void Disconnect()
+    {
+        if (_leaving || !KaijuMultiplayer.InLobby)
+        {
+            return;
+        }
+
+        _leaving = true;
+        uint request = ++_departure;
+        System.Guid session = KaijuMultiplayer.SessionId;
+        KaijuMultiplayer.OnShutdown += CancelDeparture;
+        try
+        {
+            if (!await KaijuMultiplayer.ShutdownAsync(destroyCancellationToken) && this != null &&
+                request == _departure && KaijuMultiplayer.InLobby && KaijuMultiplayer.SessionId == session)
+            {
+                KaijuMultiplayer.Shutdown();
+            }
+        }
+        finally
+        {
+            if (this != null && request == _departure)
+            {
+                CancelDeparture();
+            }
+        }
+    }
+#else
+    /// <summary>
+    /// Stop the direct Netcode connection.
+    /// </summary>
     private void Disconnect()
     {
-#if CA_KAIJUSOLUTIONS_MULTIPLAYER
-        if (ImmediateDeparture)
-        {
-            KaijuMultiplayer.Shutdown();
-        }
-        else
-        {
-            _ = KaijuMultiplayer.ShutdownAsync();
-        }
-#else
         _started = false;
         _connection = default;
         Netcode.Shutdown();
-#endif
     }
+#endif
 #if CA_KAIJUSOLUTIONS_MULTIPLAYER && !DISABLE_KAIJU_VOICE
     private static void EnableVoice() => KaijuMultiplayer.MicEnabled = true;
 
